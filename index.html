@@ -1,49 +1,418 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RG REQUEST PRO — Bookmarklet</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09111f">
+<meta name="description" content="RG REQUEST PRO - Mobile friendly Fetch and XHR request inspector bookmarklet.">
+<title>RG REQUEST PRO</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09111f;color:#e6edf7;font:15px system-ui,Arial;line-height:1.55}
-.wrap{max-width:850px;margin:auto;padding:28px 18px 60px}.card{background:#111d30;border:1px solid #293950;border-radius:18px;padding:20px;margin:16px 0}
-h1{font-size:27px;margin:0}h1 span{color:#38bdf8}.muted{color:#9aacc4}.pill{display:inline-block;border:1px solid #285b50;color:#86efac;border-radius:99px;padding:3px 10px;font-size:12px}
-label{display:block;margin:12px 0 6px}input,textarea,button{width:100%;padding:12px;border-radius:10px;border:1px solid #40516c;background:#0a1424;color:#e6edf7;font:inherit}
-textarea{min-height:90px;overflow-wrap:anywhere}button{background:#087eae;border:0;font-weight:700;margin-top:10px;cursor:pointer}
-code,pre{background:#07101d;border-radius:8px;padding:3px 6px;overflow-wrap:anywhere}ol{padding-left:22px}a{color:#7dd3fc}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080f1c;
+  color: #e5edf8;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 16px 50px;
+}
+
+.hero {
+  padding: 25px 20px;
+  background: linear-gradient(135deg,#14243d,#0d1729);
+  border: 1px solid #293d58;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #38bdf8;
+}
+
+.tag {
+  display: inline-block;
+  color: #4ade80;
+  background: #12382d;
+  border: 1px solid #27634e;
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  margin-bottom: 13px;
+}
+
+.subtitle {
+  color: #9aacc4;
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.card {
+  background: #111d30;
+  border: 1px solid #293950;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #a8b8ce;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #a8b8ce;
+  margin: 15px 0 7px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #091321;
+  border: 1px solid #344762;
+  border-radius: 10px;
+  color: white;
+  padding: 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+textarea {
+  min-height: 105px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #0284c7;
+  color: white;
+  font-weight: 750;
+  font-size: 14px;
+  margin-top: 11px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.secondary {
+  background: #1b2b42;
+  border: 1px solid #354a65;
+}
+
+.status {
+  font-size: 12px;
+  margin-top: 12px;
+  color: #4ade80;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  background: #0b1729;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+ul, ol {
+  padding-left: 20px;
+  color: #b9c8da;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.feature div {
+  padding: 12px;
+  background: #0b1729;
+  border: 1px solid #26374e;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #71839d;
+  font-size: 11px;
+  padding: 15px;
+}
+
+@media(max-width:450px) {
+  .container {padding: 15px 11px 35px;}
+  .hero {padding: 21px 16px;}
+  .card {padding: 16px;}
+  .logo {font-size: 24px;}
+  .feature {grid-template-columns: 1fr 1fr;}
+}
 </style>
 </head>
-<body><main class="wrap">
-<div class="card"><span class="pill">FREE · BOOKMARKLET EDITION</span><h1>RG <span>REQUEST PRO</span></h1>
-<p class="muted">A local Fetch + XMLHttpRequest inspector for pages you own or are authorized to test.</p></div>
-<div class="card"><h2>Install your bookmarklet</h2>
-<label for="owner">Your GitHub username</label><input id="owner" placeholder="e.g. rudragupta">
-<label for="repo">Repository name</label><input id="repo" value="rg-request-pro">
-<button id="make">Generate bookmarklet</button>
-<label for="bookmark">Bookmark URL — copy this into a bookmark's URL field</label>
-<textarea id="bookmark" readonly placeholder="Enter username and tap Generate"></textarea>
-<button id="copy">Copy bookmarklet</button>
-<p class="muted" id="status">After GitHub Pages is published, generate your bookmarklet here.</p>
+
+<body>
+
+<div class="container">
+
+  <section class="hero">
+    <span class="tag">FREE · BOOKMARKLET EDITION</span>
+
+    <div class="logo">
+      RG <span>REQUEST PRO</span>
+    </div>
+
+    <p class="subtitle">
+      Advanced browser-side request inspector.
+      Monitor Fetch and XMLHttpRequest activity
+      with a premium mobile-friendly dashboard.
+    </p>
+  </section>
+
+  <section class="card">
+
+    <h2>Generate Your Bookmarklet</h2>
+
+    <p>
+      Generate a short JavaScript bookmarklet
+      automatically connected to your Vercel hosting.
+    </p>
+
+    <div class="info">
+      <p>Script Hosting URL</p>
+      <strong id="scriptUrl" style="font-size:12px;overflow-wrap:anywhere">
+        Loading...
+      </strong>
+    </div>
+
+    <button id="generate">
+      GENERATE BOOKMARKLET
+    </button>
+
+    <label>Generated Bookmarklet URL</label>
+
+    <textarea id="bookmark" readonly
+      placeholder="Tap Generate Bookmarklet..."></textarea>
+
+    <button id="copy">
+      COPY BOOKMARKLET
+    </button>
+
+    <div class="status" id="status">
+      Ready to generate.
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Installation Guide</h2>
+
+    <ol>
+      <li>Open Chrome on your Android phone.</li>
+      <li>Open any website you are authorized to inspect.</li>
+      <li>Add that website to your bookmarks.</li>
+      <li>Open Bookmarks and edit your saved bookmark.</li>
+      <li>Change its name to RG REQUEST PRO.</li>
+      <li>Replace its URL with the generated bookmarklet.</li>
+      <li>Save the bookmark.</li>
+      <li>Open the target website and tap RG REQUEST PRO.</li>
+    </ol>
+
+    <p style="margin-top:12px">
+      The dashboard will appear directly over the current website.
+    </p>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Features</h2>
+
+    <div class="feature">
+      <div>⚡ Live Fetch Capture</div>
+      <div>🌐 XHR Monitoring</div>
+      <div>📡 GET / POST / PUT</div>
+      <div>📊 HTTP Status Codes</div>
+      <div>🔍 Request Search</div>
+      <div>📋 Headers Viewer</div>
+      <div>📦 Payload Viewer</div>
+      <div>📄 Response Viewer</div>
+      <div>⏱ Response Timing</div>
+      <div>📥 JSON Export</div>
+      <div>📱 Mobile Dashboard</div>
+      <div>🌙 Dark Glass UI</div>
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Test JavaScript Hosting</h2>
+
+    <p>
+      Check whether your main JavaScript file is available
+      on your Vercel domain.
+    </p>
+
+    <button class="secondary" id="test">
+      TEST SCRIPT FILE
+    </button>
+
+    <div id="testStatus" class="status"></div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Important Information</h2>
+
+    <ul>
+      <li>Only requests made after activation are captured.</li>
+      <li>Fetch and XMLHttpRequest are supported.</li>
+      <li>Browser-wide traffic and other tabs are not captured.</li>
+      <li>CORS and Content Security Policy restrictions remain active.</li>
+      <li>Some sensitive-looking values are masked, but masking is not guaranteed to catch every secret.</li>
+      <li>Review exported logs before sharing them.</li>
+      <li>Use only websites you own or have permission to inspect.</li>
+    </ul>
+
+  </section>
+
+  <div class="footer">
+    RG REQUEST PRO · Version 1.0<br>
+    Powered by Vercel · No analytics or remote log uploads
+  </div>
+
 </div>
-<div class="card"><h2>Android installation</h2><ol>
-<li>Create a bookmark for any page in your browser.</li><li>Edit that bookmark. Name it <b>RG REQUEST PRO</b>.</li>
-<li>Paste the generated <code>javascript:</code> URL into the bookmark's URL field and save.</li>
-<li>Open a website you are authorized to inspect, then tap the bookmark.</li>
-<li>Reload the page before testing if you want to capture its startup requests; the bookmarklet must run before those requests to see them.</li>
-</ol></div>
-<div class="card"><h2>Features</h2><p>Fetch and XHR monitoring · GET/POST/PUT/PATCH/DELETE filters · status and duration · request/response headers · payload and response preview · search · copy URL/details · JSON export · pause/resume · clear logs · responsive dark UI.</p>
-<p class="muted"><b>Limitations:</b> Only requests initiated through the page's patched Fetch/XHR APIs after activation are captured. It cannot see other tabs, browser traffic, service-worker internals, or requests made before activation. CSP may block the external script loader. Cross-origin response readability is subject to browser CORS rules. Binary bodies are not decoded. Never share exported logs without reviewing them.</p>
-</div>
-<p class="muted">RG REQUEST PRO · Client-side tool · No analytics or remote log upload.</p>
-</main>
+
 <script>
-const $=id=>document.getElementById(id);
-$("make").onclick=()=>{
- const owner=$("owner").value.trim(),repo=$("repo").value.trim();
- if(!/^[A-Za-z0-9-]+$/.test(owner)||!repo||!/^[A-Za-z0-9._-]+$/.test(repo)){ $("status").textContent="Enter a valid GitHub username and repository name.";return; }
- const src=`https://${owner}.github.io/${repo}/rg-request-pro.js`;
- const code=`javascript:(()=>{if(window.__RG_REQUEST_PRO_V1__){window.__RG_REQUEST_PRO_V1__.toggle();return}let s=document.createElement('script');s.src='${src}?v=1';s.onerror=()=>alert('RG REQUEST PRO could not load. Check GitHub Pages URL and CSP.');document.documentElement.appendChild(s)})()`;
- $("bookmark").value=code;
- $("status").textContent="Bookmarklet generated. It will work after the JavaScript file is published.";
-};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("bookmark").value);$("status").textContent="Copied. Paste it into your bookmark URL field."}catch(e){$("bookmark").select();$("status").textContent="Select and copy the bookmarklet manually."}};
-</script></body></html>
+(() => {
+
+  const scriptURL =
+    new URL("/rg-request-pro.js", location.origin).href;
+
+  const $ = id => document.getElementById(id);
+
+  $("scriptUrl").textContent = scriptURL;
+
+  $("generate").addEventListener("click", () => {
+
+    const code =
+      `javascript:(()=>{if(window.__RG_REQUEST_PRO_V1__){window.__RG_REQUEST_PRO_V1__.toggle();return}if(window.__RG_REQUEST_PRO_LOADING__)return;window.__RG_REQUEST_PRO_LOADING__=true;let s=document.createElement('script');s.src='${scriptURL}';s.onload=()=>{delete window.__RG_REQUEST_PRO_LOADING__};s.onerror=()=>{delete window.__RG_REQUEST_PRO_LOADING__;s.remove();alert('RG REQUEST PRO failed to load. Check hosting or CSP.')};document.documentElement.appendChild(s)})()`;
+
+    $("bookmark").value = code;
+
+    $("status").textContent =
+      "✓ Bookmarklet generated successfully!";
+
+  });
+
+  $("copy").addEventListener("click", async () => {
+
+    const value = $("bookmark").value;
+
+    if (!value) {
+      $("status").textContent =
+        "Generate bookmarklet first.";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(value);
+
+      $("status").textContent =
+        "✓ Copied! Paste into your bookmark URL.";
+
+    } catch (error) {
+
+      $("bookmark").focus();
+      $("bookmark").select();
+
+      $("status").textContent =
+        "Select and copy the text manually.";
+
+    }
+
+  });
+
+  $("test").addEventListener("click", async () => {
+
+    $("testStatus").textContent =
+      "Checking JavaScript file...";
+
+    try {
+
+      const response = await fetch(
+        scriptURL + "?check=" + Date.now(),
+        {method:"GET",cache:"no-store"}
+      );
+
+      const contentType =
+        response.headers.get("content-type") || "";
+
+      if (response.ok &&
+          contentType.toLowerCase().includes("javascript")) {
+
+        $("testStatus").textContent =
+          "✓ JavaScript file is accessible! HTTP " +
+          response.status;
+
+      } else if (response.ok) {
+
+        $("testStatus").textContent =
+          "Warning: File responded, but check its content type and URL.";
+
+      } else {
+
+        $("testStatus").textContent =
+          "✕ Script unavailable. HTTP " + response.status;
+
+      }
+
+    } catch (error) {
+
+      $("testStatus").textContent =
+        "✕ Could not check script: " + error.message;
+
+    }
+
+  });
+
+})();
+</script>
+
+</body>
+</html>
